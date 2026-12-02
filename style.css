@@ -1,0 +1,373 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: white;
+    color: black;
+}
+
+.title-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.title-section h1 {
+    color: black;
+    font-size: clamp(2rem, 10vw, 2.6rem);
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.15;
+}
+
+.image-section {
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+.image-section img {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(180px, 58vw, 280px);
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+.pricing-section {
+    max-width: 700px;
+    margin: 30px auto 70px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.pricing-section h2 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.pricing-chart {
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: 2px solid black;
+}
+
+.pricing-chart th,
+.pricing-chart td {
+    width: 50%;
+    padding: 16px 8px;
+    border: 1px solid black;
+    font-size: 1.15rem;
+}
+
+.pricing-chart th {
+    background-color: #f2f2f2;
+    font-size: 1.1em;
+}
+
+.service-selector {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-selector label {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.service-selector select {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.1rem;
+    border: 2px solid black;
+    border-radius: 6px;
+    background-color: white;
+    color: black;
+    min-height: 48px;
+}
+
+.availability-section {
+    max-width: 700px;
+    margin: 0 auto 70px;
+    padding: 20px;
+    text-align: center;
+}
+
+.availability-section h2 {
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.calendar-controls button {
+    width: 44px;
+    height: 44px;
+    border: 2px solid black;
+    border-radius: 6px;
+    background: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 2px solid black;
+}
+
+.weekday {
+    padding: 10px 4px;
+    background: #f2f2f2;
+    border-bottom: 2px solid black;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+#calendar-days {
+    display: contents;
+}
+
+.calendar-day {
+    min-height: 52px;
+    padding: 10px;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day.empty {
+    background: #fafafa;
+    cursor: default;
+}
+
+.calendar-day.selected {
+    background: black;
+    color: white;
+}
+
+.time-selector {
+    margin-top: 30px;
+}
+
+.time-selector h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.time-slot {
+    padding: 12px 8px;
+    border: 2px solid black;
+    border-radius: 6px;
+    background: white;
+    font-family: 'Arial', sans-serif;
+    cursor: pointer;
+    min-height: 48px;
+    font-size: 1.05rem;
+}
+
+.time-slot.selected {
+    background: black;
+    color: white;
+}
+
+.booking-section {
+    max-width: 700px;
+    margin: 0 auto 70px;
+    padding: 20px;
+    text-align: left;
+}
+
+.booking-section h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.booking-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.booking-section label {
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 1.1rem;
+}
+
+.booking-section input[type="text"],
+.booking-section input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid black;
+    border-radius: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.1rem;
+}
+
+.booking-summary {
+    margin-top: 8px;
+    font-size: 1.1rem;
+}
+
+.booking-submit {
+    margin-top: 12px;
+    padding: 14px;
+    border: 2px solid black;
+    border-radius: 6px;
+    background: black;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#booking-message {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .title-section {
+        width: 100%;
+        padding: 20px 12px;
+    }
+
+    .title-section h1 {
+        font-size: clamp(2rem, 10vw, 2.6rem);
+        line-height: 1.15;
+        letter-spacing: 0;
+        word-break: normal;
+    }
+
+    .image-section {
+        width: 100%;
+        padding: 0;
+    }
+
+    .image-section img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .pricing-section,
+    .availability-section,
+    .booking-section {
+        width: 100%;
+        max-width: 100%;
+        margin: 20px 0 35px;
+        padding: 20px 12px;
+        text-align: center;
+    }
+
+    .pricing-section h2,
+    .availability-section h2,
+    .booking-section h2 {
+        font-size: 2rem;
+    }
+
+    .pricing-chart th,
+    .pricing-chart td {
+        padding: 16px 8px;
+        font-size: 1.15rem;
+    }
+
+    .service-selector,
+    .booking-section form {
+        width: 100%;
+    }
+
+    .service-selector label,
+    .booking-section label,
+    .booking-summary,
+    #booking-message {
+        font-size: 1.1rem;
+    }
+
+    .service-selector select,
+    .booking-section input[type="text"],
+    .booking-section input[type="tel"] {
+        width: 100%;
+        max-width: none;
+        font-size: 1.1rem;
+        min-height: 48px;
+    }
+
+    .calendar-controls {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .calendar-controls h3 {
+        flex: 1;
+        text-align: center;
+        font-size: 1.2rem;
+    }
+
+    .calendar-controls button {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+
+    .weekday {
+        font-size: 0.85rem;
+    }
+
+    .calendar-day {
+        min-height: 52px;
+        font-size: 1rem;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-section form {
+        align-items: center;
+    }
+
+    .booking-section label,
+    .booking-summary {
+        width: 100%;
+        text-align: center;
+    }
+}

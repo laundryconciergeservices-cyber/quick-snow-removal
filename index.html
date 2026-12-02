@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Snow Removal</title>
+    <link rel="preload" as="image" href="VnKcuMzCRf2mirpgETAFJw.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="title-section">
+        <h1>Quick Snow Removal</h1>
+    </div>
+    <div class="image-section">
+        <img src="VnKcuMzCRf2mirpgETAFJw.jpg" alt="Snow removal"
+             width="2048" height="1536" loading="eager" fetchpriority="high" decoding="sync">
+    </div>
+    <div class="pricing-section">
+        <h2>Pricing</h2>
+        <table class="pricing-chart">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Driveway</td>
+                    <td>$30</td>
+                </tr>
+                <tr>
+                    <td>Sidewalk</td>
+                    <td>$10</td>
+                </tr>
+                <tr>
+                    <td>Driveway &amp; Sidewalk</td>
+                    <td>$40</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="service-selector">
+            <label for="service">Choose a service:</label>
+            <select id="service" name="service">
+                <option value="">Select a service</option>
+                <option value="driveway">Driveway - $30</option>
+                <option value="sidewalk">Sidewalk - $10</option>
+                <option value="driveway-sidewalk">Driveway &amp; Sidewalk - $40</option>
+            </select>
+        </div>
+    </div>
+    <div class="availability-section">
+        <h2>Availability</h2>
+        <div class="calendar-controls">
+            <button id="previous-month" type="button" aria-label="Previous month">&lt;</button>
+            <h3 id="calendar-month"></h3>
+            <button id="next-month" type="button" aria-label="Next month">&gt;</button>
+        </div>
+        <div class="calendar" role="grid" aria-label="Availability calendar">
+            <div class="weekday">Sun</div>
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday">Sat</div>
+            <div id="calendar-days"></div>
+        </div>
+        <div class="time-selector">
+            <h3 id="selected-date">Choose a date</h3>
+            <div id="time-slots" class="time-slots"></div>
+        </div>
+    </div>
+    <section class="booking-section">
+        <h2>Book Snow Removal</h2>
+        <form id="booking-form" action="https://formspree.io/f/xlgznyog" method="POST">
+            <label for="customer-name">Name</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" required>
+
+            <label for="customer-address">Address</label>
+            <input id="customer-address" name="address" type="text" autocomplete="street-address" required>
+
+            <label for="customer-phone">Phone Number</label>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+
+            <input id="booking-service" name="service" type="hidden">
+            <input id="booking-date" name="date" type="hidden">
+            <input id="booking-time" name="time" type="hidden">
+
+            <p class="booking-summary"><strong>Service:</strong> <span id="booking-service-summary">Select a service above</span></p>
+            <p class="booking-summary"><strong>Appointment:</strong> <span id="booking-appointment-summary">Choose a date and time</span></p>
+
+            <button class="booking-submit" type="submit">Submit Booking</button>
+        </form>
+        <p id="booking-message" role="status"></p>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
