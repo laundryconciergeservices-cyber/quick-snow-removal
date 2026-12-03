@@ -14,8 +14,7 @@ const timeSlots = document.getElementById('time-slots');
 
 let selectedAppointmentDate = null;
 let selectedAppointmentTime = '';
-
-const bookedSlots = new Set(JSON.parse(localStorage.getItem('snowRemovalBookedSlots') || '[]'));
+let bookedSlots = new Set();
 
 const serviceSelect = document.getElementById('service');
 const bookingService = document.getElementById('booking-service');
@@ -55,11 +54,20 @@ function getTimeSlots(dayOfWeek) {
   return slots;
 }
 
+async function refreshBookedSlots() {
+  const response = await fetch('/api/bookings', { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error('Could not load bookings');
+  const data = await response.json();
+  bookedSlots = new Set(data.bookedSlots || []);
+  if (selectedAppointmentDate) selectDate(selectedAppointmentDate, document.querySelector('.calendar-day.selected'));
+  else renderCalendar();
+}
+
 function selectDate(date, button) {
   document.querySelectorAll('.calendar-day.selected').forEach(day => {
     day.classList.remove('selected');
   });
-  button.classList.add('selected');
+  if (button) button.classList.add('selected');
   selectedAppointmentDate = date;
   selectedAppointmentTime = '';
   bookingDate.value = dateKey(date);
@@ -84,8 +92,6 @@ function selectDate(date, button) {
     if (bookedSlots.has(slotKey(date, time))) {
       slot.disabled = true;
       slot.textContent = `${time} - Unavailable`;
-      slot.style.opacity = '0.5';
-      slot.style.cursor = 'not-allowed';
     } else {
       slot.addEventListener('click', () => {
         document.querySelectorAll('.time-slot.selected').forEach(selected => {
@@ -161,57 +167,77 @@ document.getElementById('booking-form').addEventListener('submit', async event =
     return;
   }
 
+  const key = slotKey(selectedAppointmentDate, selectedAppointmentTime);
+  if (bookedSlots.has(key)) {
+    document.getElementById('booking-message').textContent = 'That time slot was just reserved. Please choose another one.';
+    await refreshBookedSlots();
+    return;
+  }
+
   const form = event.target;
   const formData = new FormData(form);
+  const payload = {
+    name: formData.get('name'),
+    address: formData.get('address'),
+    phone: formData.get('phone'),
+    service: bookingService.value,
+    date: bookingDate.value,
+    time: bookingTime.value
+  };
 
   try {
-    const response = await fetch(form.action, {
-      method: form.method,
-      body: formData,
-      headers: { Accept: 'application/json' }
+    const response = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
     });
 
-    if (!response.ok) {
-      throw new Error('Form submission failed');
+    if (response.status === 409) {
+      document.getElementById('booking-message').textContent = 'That time slot was just reserved. Please choose another one.';
+      await refreshBookedSlots();
+      return;
     }
+    if (!response.ok) throw new Error('Booking failed');
 
-    const key = slotKey(selectedAppointmentDate, selectedAppointmentTime);
-    bookedSlots.add(key);
-    localStorage.setItem('snowRemovalBookedSlots', JSON.stringify([...bookedSlots]));
-
+    await refreshBookedSlots();
     document.getElementById('booking-message').textContent = 'Booking submitted! This time slot is now unavailable.';
     form.reset();
     selectedAppointmentDate = null;
     selectedAppointmentTime = '';
+    bookingService.value = '';
+    bookingDate.value = '';
+    bookingTime.value = '';
     bookingServiceSummary.textContent = 'Select a service above';
     document.getElementById('booking-appointment-summary').textContent = 'Choose a date and time';
     selectedDateLabel.textContent = 'Choose a date';
     timeSlots.innerHTML = '';
-    document.querySelectorAll('.calendar-day.selected').forEach(day => {
-      day.classList.remove('selected');
-    });
-    renderCalendar();
+    document.querySelectorAll('.calendar-day.selected').forEach(day => day.classList.remove('selected'));
   } catch (error) {
     document.getElementById('booking-message').textContent = 'Unable to submit the booking. Please try again.';
   }
 });
 
 document.getElementById('previous-month').addEventListener('click', () => {
-  displayedMonth = new Date(
-    displayedMonth.getFullYear(),
-    displayedMonth.getMonth() - 1,
-    1
-  );
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
   renderCalendar();
 });
 
 document.getElementById('next-month').addEventListener('click', () => {
-  displayedMonth = new Date(
-    displayedMonth.getFullYear(),
-    displayedMonth.getMonth() + 1,
-    1
-  );
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
   renderCalendar();
 });
 
-renderCalendar();
+refreshBookedSlots().catch(() => {
+  document.getElementById('booking-message').textContent = 'Unable to load shared availability.';
+});
+
+const availabilityStream = new EventSource('/api/events');
+availabilityStream.onmessage = event => {
+  const data = JSON.parse(event.data);
+  bookedSlots = new Set(data.bookedSlots || []);
+  if (selectedAppointmentDate) {
+    const selectedButton = document.querySelector('.calendar-day.selected');
+    selectDate(selectedAppointmentDate, selectedButton);
+  }
+  renderCalendar();
+};
