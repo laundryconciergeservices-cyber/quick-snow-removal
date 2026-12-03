@@ -231,13 +231,14 @@ refreshBookedSlots().catch(() => {
   document.getElementById('booking-message').textContent = 'Unable to load shared availability.';
 });
 
-const availabilityStream = new EventSource('/api/events');
-availabilityStream.onmessage = event => {
-  const data = JSON.parse(event.data);
-  bookedSlots = new Set(data.bookedSlots || []);
-  if (selectedAppointmentDate) {
-    const selectedButton = document.querySelector('.calendar-day.selected');
-    selectDate(selectedAppointmentDate, selectedButton);
-  }
-  renderCalendar();
-};
+setInterval(async () => {
+  try {
+    const response = await fetch('/api/bookings', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    bookedSlots = new Set(data.bookedSlots || []);
+    if (selectedAppointmentDate && !selectedAppointmentTime) {
+      selectDate(selectedAppointmentDate, document.querySelector('.calendar-day.selected'));
+    }
+  } catch (error) {}
+}, 15000);

@@ -2,7 +2,7 @@
   "name": "quick-snow-removal",
   "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "start": "node server.js"
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
   }
 }
