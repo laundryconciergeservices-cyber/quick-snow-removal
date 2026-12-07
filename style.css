@@ -45,6 +45,30 @@ body {
     object-fit: cover;
 }
 
+.intro-section {
+    max-width: 700px;
+    margin: 30px auto 50px;
+    padding: 20px;
+    text-align: center;
+}
+
+.intro-section h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.intro-section p {
+    margin: 0 auto 16px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.intro-section .intro-highlight {
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
 .pricing-section {
     max-width: 700px;
     margin: 30px auto 70px;
@@ -296,6 +320,7 @@ body {
         object-fit: cover;
     }
 
+    .intro-section,
     .pricing-section,
     .availability-section,
     .booking-section {
@@ -306,6 +331,7 @@ body {
         text-align: center;
     }
 
+    .intro-section h2,
     .pricing-section h2,
     .availability-section h2,
     .booking-section h2 {
